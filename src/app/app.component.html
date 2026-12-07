@@ -1,0 +1,17 @@
+<app-header></app-header>
+<router-outlet></router-outlet>
+<app-footer></app-footer>
+<app-bottom-nav></app-bottom-nav>
+<p-toast
+  position="top-right"
+  [breakpoints]="{ '575px': { width: 'calc(100% - 24px)', left: '12px', right: '12px' } }">
+</p-toast>
+<div class="page-loading" *ngIf="loading">
+    <p-progressSpinner 
+    styleClass="w-4rem h-4rem" 
+    strokeWidth="8" 
+    fill="var(--surface-ground)" 
+    animationDuration="1.5s" />
+  <!-- <p-progressSpinner styleClass="spinner-orange" strokeWidth="4" animationDuration="1.2s"></p-progressSpinner> -->
+  <span>Loading menu...</span>
+</div>

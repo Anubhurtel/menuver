@@ -1,0 +1,119 @@
+<!-- Top info bar (desktop only) -->
+<div class="top-bar">
+  <div class="top-inner">
+
+    <div class="top-contact">
+      <a [href]="'tel:' + contact.phone"><i class="pi pi-phone"></i>{{ contact.phone }}</a>
+      <a [href]="'mailto:' + contact.email"><i class="pi pi-envelope"></i>{{ contact.email }}</a>
+      <span><i class="pi pi-map-marker"></i>{{ contact.address }}</span>
+    </div>
+
+    <div class="top-right">
+      <span
+        class="status-tag p-tag"
+        [ngClass]="isOpen ? 'p-tag-success is-open' : 'p-tag-danger'"
+        [pTooltip]="statusDetail"
+        tooltipPosition="bottom">
+        <span class="p-tag-value">{{ isOpen ? 'Open now' : 'Closed' }}</span>
+      </span>
+
+     <div class="top-social">
+  <a
+    href="#"
+    aria-label="Facebook"
+    pTooltip="Follow us on Facebook"
+    tooltipPosition="bottom">
+    <i class="pi pi-facebook"></i>
+  </a>
+
+  <a
+    href="#"
+    aria-label="Instagram"
+    pTooltip="Follow us on Instagram"
+    tooltipPosition="bottom">
+    <i class="pi pi-instagram"></i>
+  </a>
+
+  <a
+    href="#"
+    aria-label="YouTube"
+    pTooltip="Subscribe on YouTube"
+    tooltipPosition="bottom">
+    <i class="pi pi-youtube"></i>
+  </a>
+</div>
+    </div>
+
+  </div>
+</div>
+
+<header class="site-header" [class.is-scrolled]="scrolled">
+  <div class="header-inner">
+
+    <a routerLink="/" class="logo" aria-label="Menuver home" (click)="tap()">
+      <img src="assets/icons/menuver-icons/icon-192.png" alt="" width="38" height="38">
+      <span class="logo-text">menuver<span class="dot">.</span></span>
+    </a>
+
+    <!-- Open / closed status : PrimeNG tag styles (p-tag) -->
+    <span
+      class="status-tag in-header p-tag"
+      [ngClass]="isOpen ? 'p-tag-success is-open' : 'p-tag-danger'"
+      [pTooltip]="statusDetail"
+      tooltipPosition="bottom"
+      [tooltipDisabled]="isMobile">
+      <span class="p-tag-value">{{ isOpen ? 'Open now' : 'Closed' }}</span>
+    </span>
+
+    <!-- Desktop navigation : PrimeNG Menubar -->
+    <p-menubar class="desktop-nav" [model]="navItems"></p-menubar>
+
+    <!-- Cart button : pRipple + pTooltip + p-badge -->
+    <a
+      pRipple
+      routerLink="/cart"
+      class="header-cart"
+      pTooltip="My cart"
+      tooltipPosition="bottom"
+      [tooltipDisabled]="isMobile"
+      [class.bump]="bump"
+      [attr.aria-label]="'Cart, ' + cart.count + ' items'"
+      (click)="tap()">
+      <i class="pi pi-shopping-bag"></i>
+      <p-badge
+        *ngIf="cart.count > 0"
+        class="cart-count"
+        [value]="cart.count > 99 ? '99+' : '' + cart.count"
+        [style]="badgeStyle">
+      </p-badge>
+    </a>
+
+  </div>
+</header>
+
+<!-- Offline notice (PWA) : PrimeNG Message -->
+<div class="offline-wrap" *ngIf="!isOnline">
+  <p-message severity="warn" text="You're offline. Browsing saved menu only."></p-message>
+</div>
+
+<!-- Mobile / tablet bottom tab bar -->
+<nav class="bottom-nav" aria-label="Primary">
+  <a pRipple routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="tap()">
+    <i class="pi pi-home"></i><span>Home</span>
+  </a>
+  <a pRipple routerLink="/menu" routerLinkActive="active" (click)="tap()">
+    <i class="pi pi-book"></i><span>Menu</span>
+  </a>
+  <a pRipple routerLink="/cart" routerLinkActive="active" (click)="tap()">
+    <span class="icon-wrap">
+      <i class="pi pi-shopping-bag"></i>
+      <p-badge
+        *ngIf="cart.count > 0"
+        class="tab-badge"
+        [value]="cart.count > 99 ? '99+' : '' + cart.count"
+        [style]="badgeStyle">
+      </p-badge>
+    </span>
+    <span>Cart</span>
+  </a>
+</nav>

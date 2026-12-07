@@ -1,0 +1,116 @@
+:host {
+  --brand: #F97316;
+  --brand-soft: #FFF1E8;
+  --ink: #292522;
+  --muted: #82776e;
+  --line: #f1e9e2;
+  --header-h: 76px;
+  --bottom-h: 64px;
+
+  --topbar-h: 40px;
+
+  // The host adds no box of its own: the top bar and the header become
+  // direct children of the page. The top bar scrolls away normally and
+  // only .site-header is sticky.
+  display: contents;
+}
+
+.footer {
+  // margin-top: 48px;
+  padding: 40px 0 calc(24px + var(--safe-bottom, 0px));
+  background: #292522;
+  color: #c8bdb5;
+}
+
+/* Same width and side padding as .page-shell, so the edges line up */
+.footer-inner {
+  max-width: 1180px;
+  margin: auto;
+  padding: 0 16px;
+}
+
+.footer-top {
+  display: grid;
+  gap: 28px;
+  grid-template-columns: 1fr;
+}
+
+.footer-brand {
+  font-family: var(--font-heading);
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 9px;
+  text-decoration: none;
+
+  img { display: block; width: 38px; height: 38px; object-fit: contain; }
+
+  .logo-text {
+    font-family: var(--font-heading);
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: white;
+    line-height: 1;
+  }
+
+  .dot { color: var(--brand); }
+}
+
+.footer-about p {
+  max-width: 280px;
+  margin: 10px 0 16px;
+  line-height: 1.6;
+}
+
+.footer-social {
+  display: flex;
+  gap: 10px;
+
+  a {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    transition: background 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      background: var(--primary-color);
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  h4 {
+    margin: 0 0 4px;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #fff;
+  }
+
+  a, p { margin: 0; font-size: 14px; }
+  a:hover { color: var(--primary-color); }
+
+  i { margin-right: 8px; color: var(--primary-color); }
+}
+
+.footer-bottom {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: #a39890;
+}
+
+@media (min-width: 768px) {
+  .footer-inner { padding: 0 24px; }
+  .footer-top { grid-template-columns: 2fr 1fr 1fr; gap: 48px; }
+}

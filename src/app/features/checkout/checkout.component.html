@@ -1,0 +1,65 @@
+<main class="page-shell">
+    <!-- Page heading -->
+  <header class="menu-head">
+    <div>
+      <h1>Secure <span class="t-o">checkout</span></h1>
+      <p>Find something delicious for every kind of craving.</p>
+    </div>
+  </header>
+
+  <form [formGroup]="form" (ngSubmit)="placeOrder()" class="checkout-layout">
+    <section class="checkout-form">
+      <div class="form-card">
+        <h2><span>01</span> Contact information</h2>
+        <div class="field"><label for="fullName">Full name *</label><input id="fullName" pInputText
+            formControlName="fullName" placeholder="e.g. Alex Sharma"><small class="error"
+            *ngIf="isInvalid('fullName')">Please enter your name (at least 2 characters).</small></div>
+        <div class="field-grid">
+          <div class="field"><label for="phone">Phone number *</label><input id="phone" pInputText
+              formControlName="phone" placeholder="98XXXXXXXX"><small class="error" *ngIf="isInvalid('phone')">Enter a
+              valid phone number.</small></div>
+          <div class="field"><label for="email">Email address *</label><input id="email" pInputText
+              formControlName="email" placeholder="you@example.com"><small class="error"
+              *ngIf="isInvalid('email')">Enter a valid email address.</small></div>
+        </div>
+      </div>
+      <div class="form-card">
+        <h2><span>02</span> How would you like your order?</h2>
+        <div class="fulfillment-options"><button type="button" [class.chosen]="fulfillment==='delivery'"
+            (click)="setFulfillment('delivery')"><i class="pi pi-truck"></i><strong>Delivery</strong><small>Bring it to
+              my door</small></button><button type="button" [class.chosen]="fulfillment==='pickup'"
+            (click)="setFulfillment('pickup')"><i class="pi pi-shopping-bag"></i><strong>Pickup</strong><small>I'll collect my
+              order</small></button></div>
+        <div class="field" *ngIf="fulfillment==='delivery'"><label for="address">Delivery address *</label><textarea
+            id="address" pInputTextarea formControlName="address" rows="3"
+            placeholder="House number, street, area, city"></textarea><small class="error"
+            *ngIf="isInvalid('address')">Please enter a complete delivery address.</small></div>
+        <div class="field"><label for="instructions">Order instructions (optional)</label><textarea id="instructions"
+            pInputTextarea formControlName="instructions" rows="2" placeholder="Any special instructions?"></textarea>
+        </div>
+      </div>
+      <div class="form-card">
+        <h2><span>03</span> Payment method</h2>
+        <div class="cash-option"><i class="pi pi-wallet"></i><span><strong>Cash {{fulfillment==='delivery'?'on
+              Delivery':'on Pickup'}}</strong><small>Pay when you receive your order</small></span><i
+            class="pi pi-check-circle"></i></div>
+      </div>
+    </section>
+    <aside class="summary-card">
+      <h2>Your order</h2>
+      <div class="summary-items">
+        <div *ngFor="let item of cart.items"><span>{{item.quantity}} × {{item.food.name}}</span><strong>Rs.
+            {{item.quantity*item.food.price}}</strong></div>
+      </div>
+      <hr>
+      <div><span>Subtotal</span><strong>Rs. {{subtotal}}</strong></div>
+      <div><span>Delivery fee</span><strong>{{delivery===0?'Free':'Rs. '+delivery}}</strong></div>
+      <div><span>Tax (13%)</span><strong>Rs. {{tax}}</strong></div>
+      <hr>
+      <div class="total-row"><span>Total</span><strong>Rs. {{total}}</strong></div><button class="place-order"
+        type="submit">Place my order <i class="pi pi-arrow-right"></i></button>
+      <p><i class="pi pi-lock"></i> Demo checkout · No payment is collected</p><a routerLink="/cart"
+        class="edit-cart">Edit cart</a>
+    </aside>
+  </form>
+</main>

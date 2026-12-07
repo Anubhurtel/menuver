@@ -1,0 +1,147 @@
+<main class="page-shell">
+
+  <!-- Page heading -->
+  <header class="menu-head">
+    <div>
+      <h1>Shopping <span class="t-o">cart</span></h1>
+      <p>Review your delicious choices before checkout.</p>
+    </div>
+    <span class="count-chip" *ngIf="cart.items.length">
+      {{ itemCount }} {{ itemCount === 1 ? 'item' : 'items' }}
+    </span>
+  </header>
+
+  <div class="cart-layout" *ngIf="cart.items.length; else emptyCart">
+
+    <!-- Cart items -->
+    <section class="cart-items" aria-label="Cart items">
+
+      <article class="cart-item" *ngFor="let item of cart.items; trackBy: trackById">
+
+        <!-- Food image with fallback -->
+        <div class="cart-item-image">
+          <div class="cart-image-fallback">
+            <i class="pi pi-image"></i>
+            <span>{{ item.food.name }}</span>
+          </div>
+
+          <img [src]="item.food.image" [alt]="item.food.name" loading="lazy" (error)="onImageError($event)">
+        </div>
+
+        <!-- Item information -->
+        <div class="item-info">
+          <h3>{{ item.food.name }}</h3>
+
+          <div class="item-meta">
+            <span class="diet-mark" [class.veg]="item.food.isVegetarian" [class.nonveg]="!item.food.isVegetarian"
+              [attr.aria-label]="item.food.isVegetarian ? 'Vegetarian' : 'Non-vegetarian'"></span>
+            <small>
+              {{ item.food.isVegetarian ? 'Vegetarian' : 'Non-vegetarian' }}
+            </small>
+            <small class="time">
+              <i class="pi pi-clock"></i> {{ item.food.preparationTime }} min
+            </small>
+          </div>
+
+          <strong class="unit-price">Rs. {{ item.food.price }}</strong>
+        </div>
+
+        <!-- Quantity control -->
+        <div class="quantity-control" role="group" aria-label="Quantity">
+          <button type="button" (click)="change(item.food.id, item.quantity - 1)" aria-label="Decrease quantity">
+            <i class="pi pi-minus"></i>
+          </button>
+
+          <span aria-live="polite">{{ item.quantity }}</span>
+
+          <button type="button" (click)="change(item.food.id, item.quantity + 1)" aria-label="Increase quantity">
+            <i class="pi pi-plus"></i>
+          </button>
+        </div>
+
+        <!-- Line total -->
+        <div class="line-total">
+          <small class="calc">{{ item.quantity }} × Rs. {{ item.food.price }}</small>
+          <strong>Rs. {{ item.food.price * item.quantity }}</strong>
+        </div>
+
+        <!-- Remove item -->
+        <button type="button" class="remove-btn" (click)="remove(item.food.id)" aria-label="Remove item">
+          <i class="pi pi-trash"></i>
+        </button>
+
+      </article>
+
+      <a routerLink="/menu" class="back-menu">
+        <i class="pi pi-plus-circle"></i>
+        Add more items
+      </a>
+
+    </section>
+
+    <!-- Order summary -->
+    <aside class="summary-card" aria-label="Order summary">
+
+      <h2>Order summary</h2>
+
+      <div class="row">
+        <span>Subtotal</span>
+        <strong>Rs. {{ cart.subtotal }}</strong>
+      </div>
+
+      <div class="row">
+        <span>Delivery fee</span>
+        <strong>Rs. {{ deliveryFee }}</strong>
+      </div>
+
+      <div class="row">
+        <span>Tax (13%)</span>
+        <strong>Rs. {{ tax }}</strong>
+      </div>
+
+      <hr>
+
+      <div class="row total-row">
+        <span>Total</span>
+        <strong>Rs. {{ total }}</strong>
+      </div>
+
+      <!-- Shown on tablet / desktop; mobile uses the bottom bar -->
+      <a routerLink="/checkout" class="checkout-button ">
+        Continue to checkout
+        <i class="pi pi-arrow-right"></i>
+      </a>
+
+      <p class="secure-note">
+        <i class="pi pi-shield"></i>
+        Secure and easy checkout
+      </p>
+
+    </aside>
+
+  </div>
+
+
+
+  <!-- Empty cart -->
+  <ng-template #emptyCart>
+
+    <div class="empty-cart">
+
+      <div class="empty-icon">
+        <i class="pi pi-shopping-bag"></i>
+      </div>
+
+      <h2>Your cart is looking a little empty</h2>
+
+      <p>Discover something delicious from our menu.</p>
+
+      <a routerLink="/menu" class="checkout-button">
+        Explore menu
+      </a>
+
+    </div>
+
+  </ng-template>
+
+</main>

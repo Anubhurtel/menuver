@@ -1,0 +1,271 @@
+<main class="menu-page">
+
+  <!-- Page heading -->
+  <header class="menu-head">
+    <div>
+      <h1>Our <span class="t-o">menu</span></h1>
+      <p>Find something delicious for every kind of craving.</p>
+    </div>
+    <span class="menu-total" aria-hidden="true">{{ filteredFoods.length }} dishes</span>
+  </header>
+
+  <p class="sr-only" aria-live="polite">{{ filteredFoods.length }} dishes shown</p>
+
+  <!-- Search + filters + sort -->
+  <div class="menu-tools">
+
+    <div class="menu-search">
+      <i class="pi pi-search" aria-hidden="true"></i>
+
+      <input
+        type="search"
+        [(ngModel)]="searchTerm"
+        (ngModelChange)="onSearchChange()"
+        (keyup.enter)="$any($event.target).blur()"
+        placeholder="Search burgers, momo, pizza..."
+        aria-label="Search the menu"
+        autocomplete="off"
+        enterkeyhint="search"
+        inputmode="search" />
+
+      <button
+        type="button"
+        class="menu-search__clear"
+        *ngIf="searchTerm"
+        aria-label="Clear search"
+        (click)="clearSearch()">
+        <i class="pi pi-times" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="menu-filters" role="group" aria-label="Filters">
+
+      <div class="sort">
+        <button
+          type="button"
+          class="chip chip--sort"
+          aria-haspopup="menu"
+          [attr.aria-expanded]="sortOpen"
+          (click)="toggleSort($event)">
+          <i class="pi pi-sort-amount-down" aria-hidden="true"></i>
+          <span>{{ sortLabel }}</span>
+          <i class="pi pi-chevron-down chip__caret" [class.open]="sortOpen" aria-hidden="true"></i>
+        </button>
+
+        <div class="sort-menu" role="menu" aria-label="Sort dishes" *ngIf="sortOpen" (click)="$event.stopPropagation()">
+          <button
+            type="button"
+            role="menuitemradio"
+            *ngFor="let option of sortOptions"
+            [class.active]="option.value === sortBy"
+            [attr.aria-checked]="option.value === sortBy"
+            (click)="selectSort(option.value)">
+            {{ option.label }}
+            <i class="pi pi-check" *ngIf="option.value === sortBy" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="chip chip--ghost"
+        *ngIf="hasActiveFilters"
+        (click)="clearFilters()">
+        Clear all
+      </button>
+
+    </div>
+  </div>
+
+
+  <div class="menu-layout">
+
+    <!-- Categories: sticky tabs on phones, side list on desktop -->
+    <aside class="menu-aside">
+      <nav class="cat-nav" aria-label="Menu categories">
+
+        <button
+          type="button"
+          class="cat"
+          [class.active]="activeCategory === 0"
+          [attr.aria-current]="activeCategory === 0 ? 'true' : null"
+          (click)="selectCategory(0)">
+          <span class="cat__icon"><i class="pi pi-th-large" aria-hidden="true"></i></span>
+          <span class="cat__name">All items</span>
+          <span class="cat__count">{{ totalCount }}</span>
+        </button>
+
+        <button
+          type="button"
+          class="cat"
+          *ngFor="let category of categories; trackBy: trackById"
+          [class.active]="activeCategory === category.id"
+          [attr.aria-current]="activeCategory === category.id ? 'true' : null"
+          (click)="selectCategory(category.id)">
+          <span class="cat__icon">
+            <img [src]="category.icon" alt="" width="22" height="22" loading="lazy" decoding="async">
+          </span>
+          <span class="cat__name">{{ category.name }}</span>
+          <span class="cat__count">{{ counts[category.id] || 0 }}</span>
+        </button>
+
+      </nav>
+    </aside>
+
+
+    <!-- Dishes -->
+    <section class="menu-results" aria-label="Dishes">
+
+      <ng-container *ngIf="filteredFoods.length > 0; else noResults">
+
+        <!-- All items: grouped by category like a real menu -->
+        <ng-container *ngIf="showGroups; else flatList">
+          <section class="menu-group" *ngFor="let group of groups; trackBy: trackById">
+            <header class="group-head">
+              <h2>{{ group.name }}</h2>
+              <span>{{ group.foods.length }} {{ group.foods.length === 1 ? 'item' : 'items' }}</span>
+            </header>
+
+            <div class="dish-list" [attr.data-count]="group.foods.length">
+              <app-food-card
+                *ngFor="let food of group.foods; trackBy: trackById"
+                [food]="food"
+                [categoryName]="categoryName(food)"
+                [wide]="group.foods.length === 1"
+                (add)="addToCart($event)"
+                (details)="showDetails($event)"></app-food-card>
+            </div>
+          </section>
+        </ng-container>
+
+        <!-- Filtered / searched / sorted: one flat list -->
+        <ng-template #flatList>
+          <section class="menu-group">
+            <header class="group-head">
+              <h2>{{ resultsTitle }}</h2>
+
+              <div class="group-meta">
+                <span>{{ filteredFoods.length }} {{ filteredFoods.length === 1 ? 'item' : 'items' }}</span>
+
+                <!-- Phones only: the top "Clear all" chip is hidden there -->
+                <button
+                  type="button"
+                  class="group-clear"
+                  *ngIf="hasActiveFilters"
+                  (click)="clearFilters()">
+                  Clear
+                </button>
+              </div>
+            </header>
+
+            <div class="dish-list" [attr.data-count]="filteredFoods.length">
+              <app-food-card
+                *ngFor="let food of filteredFoods; trackBy: trackById"
+                [food]="food"
+                [categoryName]="categoryName(food)"
+                [wide]="filteredFoods.length === 1"
+                (add)="addToCart($event)"
+                (details)="showDetails($event)"></app-food-card>
+            </div>
+          </section>
+        </ng-template>
+
+      </ng-container>
+
+      <ng-template #noResults>
+        <div class="empty-results">
+          <i class="pi pi-search" aria-hidden="true"></i>
+          <h3>No dishes found</h3>
+          <p>Try another search or select a different category.</p>
+
+          <button type="button" class="primary-button" (click)="clearFilters()">
+            Clear filters
+          </button>
+        </div>
+      </ng-template>
+
+    </section>
+  </div>
+
+</main>
+
+
+<!-- FOOD DETAILS DIALOG -->
+<p-dialog
+  [(visible)]="detailsVisible"
+  [modal]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [style]="{width: 'min(92vw, 480px)'}"
+  *ngIf="selectedFood as food">
+
+  <ng-template pTemplate="header">
+    <strong>{{ food.name }}</strong>
+  </ng-template>
+
+  <div class="food-detail">
+
+    <div class="food-detail__media">
+      <span class="dish-fallback" aria-hidden="true">
+        <i class="pi pi-image"></i>
+        <span>{{ food.name }}</span>
+      </span>
+      <img
+        [src]="food.image"
+        [alt]="food.name"
+        (error)="$any($event.target).style.display = 'none'">
+    </div>
+
+    <div class="detail-tags">
+      <span class="tag">
+        <span
+          class="diet"
+          [class.diet--veg]="food.isVegetarian"
+          [class.diet--nonveg]="!food.isVegetarian"
+          aria-hidden="true"></span>
+        {{ food.isVegetarian ? 'Vegetarian' : 'Non-vegetarian' }}
+      </span>
+
+      <span class="tag">
+        <i class="pi pi-clock" aria-hidden="true"></i>
+        {{ food.preparationTime }} min
+      </span>
+
+      <span class="tag">
+        <i class="pi pi-tag" aria-hidden="true"></i>
+        {{ categoryName(food) }}
+      </span>
+
+      <span class="tag tag--accent" *ngIf="food.badge">{{ food.badge }}</span>
+    </div>
+
+    <p>{{ food.description }}</p>
+
+    <ng-container *ngIf="extras(food) as x">
+      <div class="detail-extra" *ngIf="x.ingredients?.length || x.calories || x.serves">
+        <div *ngIf="x.ingredients?.length">
+          <h4>Ingredients</h4>
+          <span class="ing" *ngFor="let item of x.ingredients">{{ item }}</span>
+        </div>
+
+        <div class="dish-facts" *ngIf="x.calories || x.serves">
+          <span *ngIf="x.serves"><i class="pi pi-users" aria-hidden="true"></i>{{ x.serves }}</span>
+          <span *ngIf="x.calories"><i class="pi pi-bolt" aria-hidden="true"></i>{{ x.calories }} kcal</span>
+        </div>
+      </div>
+    </ng-container>
+
+    <div class="detail-bottom">
+      <strong>Rs. {{ food.price }}</strong>
+
+      <button
+        type="button"
+        class="primary-button"
+        (click)="addToCart(food); detailsVisible=false">
+        <i class="pi pi-plus" aria-hidden="true"></i>
+      </button>
+    </div>
+
+  </div>
+
+</p-dialog>

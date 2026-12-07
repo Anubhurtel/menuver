@@ -1,0 +1,244 @@
+<main class="page-shell home-page">
+
+  <!-- ========== DESKTOP / TABLET HOME ========== -->
+  <div class="desktop-home-content">
+
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">GOOD FOOD, GOOD MOOD</span>
+        <h1>Cravings? We've got<br><em>you covered.</em></h1>
+        <p>Freshly made favourites, delivered with love.</p>
+        <a routerLink="/menu" class="primary-link">
+          Explore menu <i class="pi pi-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-photo">
+          <img src="assets/hero.png" alt="Delicious food, delivered with love" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-search desktop-search">
+      <i class="pi pi-search" aria-hidden="true"></i>
+      <input
+        #desktopSearch
+        type="search"
+        placeholder="Search for your favourite food..."
+        inputmode="search"
+        enterkeyhint="search"
+        autocomplete="off"
+        aria-label="Search food"
+        (keyup.enter)="searchMenu(desktopSearch.value)">
+      <button type="button" (click)="searchMenu(desktopSearch.value)">
+        Search
+      </button>
+    </section>
+
+    <section class="section-block">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">EXPLORE</span>
+          <h2>What's on your mind?</h2>
+        </div>
+        <a routerLink="/menu">
+          View all <i class="pi pi-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <div class="category-row desktop-category-row">
+        <button
+          class="category-tile"
+          type="button"
+          *ngFor="let category of categories; trackBy: trackById"
+          [attr.aria-label]="'Browse ' + category.name"
+          (click)="chooseCategory(category)">
+          <span class="category-icon">
+            <img [src]="category.icon" alt="" width="28" height="28" loading="lazy" decoding="async">
+          </span>
+          <strong>{{ category.name }}</strong>
+        </button>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">CUSTOMER FAVOURITES</span>
+          <h2>Popular right now</h2>
+        </div>
+        <a routerLink="/menu">
+          See full menu <i class="pi pi-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <div class="food-grid popular-grid"
+           (mouseenter)="pausePopular()"
+           (mouseleave)="resumePopular()"
+           (touchstart)="pausePopular()"
+           (touchend)="resumePopular()"
+           (touchcancel)="resumePopular()">
+        <app-food-card
+          *ngFor="let food of popularFoods; let i = index; trackBy: trackByIndex"
+          [class.is-fading]="popularFading[i]"
+          [food]="food"
+          [categoryName]="categoryName(food)"
+          (add)="addToCart($event)"
+          (details)="openDetails($event)">
+        </app-food-card>
+      </div>
+    </section>
+
+  </div>
+
+
+  <!-- ========== MOBILE HOME ========== -->
+  <div class="mobile-home-content">
+
+    <section class="discovery-header">
+      <div class="delivery-row">
+        <div class="delivery-label">
+          <span>GOOD FOOD, GOOD MOOD</span>
+          <strong>Freshly prepared for you</strong>
+        </div>
+      </div>
+
+      <div class="quick-search mobile-search">
+        <i class="pi pi-search" aria-hidden="true"></i>
+        <input
+          #mobileSearch
+          type="search"
+          placeholder="Hunt your hunger..."
+          inputmode="search"
+          enterkeyhint="search"
+          autocomplete="off"
+          aria-label="Search food"
+          (keyup.enter)="searchMenu(mobileSearch.value)">
+        <button
+          type="button"
+          (click)="searchMenu(mobileSearch.value)">
+          Search
+        </button>
+      </div>
+
+      <div class="header-decoration" aria-hidden="true"></div>
+    </section>
+
+    <ul class="perks" aria-label="Why order with us">
+      <li>
+        <i class="pi pi-clock" aria-hidden="true"></i>
+        <span>Fast delivery</span>
+      </li>
+      <li>
+        <i class="pi pi-heart-fill" aria-hidden="true"></i>
+        <span>Made fresh</span>
+      </li>
+      <li>
+        <i class="pi pi-mobile" aria-hidden="true"></i>
+        <span>Easy ordering</span>
+      </li>
+    </ul>
+
+    <section class="section-block category-section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">EXPLORE OUR MENU</span>
+          <h2>What are you craving?</h2>
+        </div>
+        <a routerLink="/menu">
+          See all <i class="pi pi-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <div class="category-row mobile-category-row">
+        <a routerLink="/menu" class="category-tile" aria-label="Browse all categories">
+          <span class="category-image category-image--all">
+            <i class="pi pi-th-large" aria-hidden="true"></i>
+          </span>
+          <strong>All</strong>
+        </a>
+        <button
+          class="category-tile"
+          type="button"
+          *ngFor="let category of categories; trackBy: trackById"
+          [attr.aria-label]="'Browse ' + category.name"
+          (click)="chooseCategory(category)">
+          <span class="category-image">
+            <img [src]="category.icon" alt="" width="34" height="34" loading="lazy" decoding="async">
+          </span>
+          <strong>{{ category.name }}</strong>
+        </button>
+      </div>
+    </section>
+
+    <section class="section-block popular-section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">CUSTOMER FAVOURITES</span>
+          <h2>Most popular</h2>
+        </div>
+        <a routerLink="/menu">
+          See more <i class="pi pi-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <div class="food-grid popular-grid"
+           (mouseenter)="pausePopular()"
+           (mouseleave)="resumePopular()"
+           (touchstart)="pausePopular()"
+           (touchend)="resumePopular()"
+           (touchcancel)="resumePopular()">
+        <app-food-card
+          *ngFor="let food of popularFoods; let i = index; trackBy: trackByIndex"
+          [class.is-fading]="popularFading[i]"
+          [food]="food"
+          [categoryName]="categoryName(food)"
+          (add)="addToCart($event)"
+          (details)="openDetails($event)">
+        </app-food-card>
+      </div>
+    </section>
+
+    <section class="promo-banner mobile-promo">
+      <div class="promo-content">
+        <span class="eyebrow">A LITTLE TREAT</span>
+        <h2>Good food.<br>Better moments.</h2>
+        <a routerLink="/menu">
+          Order your favourites <i class="pi pi-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <div class="promo-image">
+        <img src="assets/hero1.png" alt="Delicious food, delivered with love">
+      </div>
+    </section>
+
+  </div>
+
+</main>
+
+
+<!-- ========== DESKTOP / TABLET PROMO ==========
+     Sits OUTSIDE <main class="page-shell"> on purpose: page-shell has
+     overflow:hidden, which would clip the card where it overlaps the footer.
+     The dark band behind its lower half is what makes it look like the
+     card is sitting on the footer. -->
+<section class="promo-bridge" aria-label="Order your favourites">
+  <div class="promo-bridge-inner">
+    <div class="promo-banner desktop-promo">
+      <div class="promo-content">
+        <span class="eyebrow">FRESHLY MADE, QUICKLY DELIVERED</span>
+        <h2>Your hunger has a destination, and we're on our way.</h2>
+        <p>Delicious meals, prepared with love and brought straight to your doorstep. Just pick your favourites, sit back, and let Menuver take care of the rest.</p>
+        <a routerLink="/menu">
+          Order your favourites <i class="pi pi-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <div class="promo-image">
+        <img src="assets/hero1.png" alt="Delicious food, delivered with love" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </div>
+</section>

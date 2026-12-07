@@ -1,0 +1,5 @@
+<nav class="mobile-bottom-nav">
+  <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}"><i class="pi pi-home"></i><span>Home</span></a>
+  <a routerLink="/menu" routerLinkActive="active"><i class="pi pi-th-large"></i><span>Menu</span></a>
+  <a routerLink="/cart" routerLinkActive="active" class="nav-cart"><i class="pi pi-shopping-bag"></i><span>Cart</span><b *ngIf="cart.count">{{cart.count}}</b></a>
+</nav>

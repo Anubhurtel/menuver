@@ -1,0 +1,86 @@
+<article class="dish">
+
+  <button
+    type="button"
+    class="dish-open"
+    [attr.aria-label]="'View details for ' + food.name"
+    (click)="details.emit(food)">
+
+    <span class="dish-media">
+      <span class="dish-fallback" aria-hidden="true">
+        <i class="pi pi-image"></i>
+        <span>{{ food.name }}</span>
+      </span>
+
+      <img
+        [src]="food.image"
+        [alt]="food.name"
+        loading="lazy"
+        decoding="async"
+        (error)="$any($event.target).style.display = 'none'">
+
+      <span class="dish-badge" *ngIf="food.badge">{{ food.badge }}</span>
+    </span>
+
+    <span class="dish-info">
+      <span class="dish-title">
+       
+        <span class="dish-name">{{ food.name }}</span>
+      </span>
+
+      <span class="dish-desc">{{ food.description }}</span>
+
+      <span class="dish-tags">
+        <span class="tag">
+          <span
+            class="diet"
+            [class.diet--veg]="food.isVegetarian"
+            [class.diet--nonveg]="!food.isVegetarian"
+            aria-hidden="true"></span>
+          {{ food.isVegetarian ? 'Vegetarian' : 'Non-vegetarian' }}
+        </span>
+
+        <span class="tag">
+          <i class="pi pi-clock" aria-hidden="true"></i>
+          {{ food.preparationTime }} min
+        </span>
+
+        <span class="tag tag--category" *ngIf="categoryName">
+          <i class="pi pi-tag" aria-hidden="true"></i>
+          {{ categoryName }}
+        </span>
+
+        <span class="tag tag--accent" *ngIf="food.badge">{{ food.badge }}</span>
+      </span>
+
+      <!-- Only visible on the wide card -->
+      <ng-container *ngIf="extras as x">
+        <span class="dish-extra" *ngIf="x.ingredients?.length || x.calories || x.serves">
+          <span class="dish-ingredients" *ngIf="x.ingredients?.length">
+            <b>Ingredients</b>
+            <span class="ing" *ngFor="let item of x.ingredients">{{ item }}</span>
+          </span>
+
+          <span class="dish-facts" *ngIf="x.calories || x.serves">
+            <span *ngIf="x.serves"><i class="pi pi-users" aria-hidden="true"></i>{{ x.serves }}</span>
+            <span *ngIf="x.calories"><i class="pi pi-bolt" aria-hidden="true"></i>{{ x.calories }} kcal</span>
+          </span>
+        </span>
+      </ng-container>
+    </span>
+  </button>
+
+  <div class="dish-foot">
+    <strong class="dish-price"><small>Rs.</small> {{ food.price | number }}</strong>
+
+    <button
+      type="button"
+      class="dish-add"
+      [class.added]="added"
+      [attr.aria-label]="'Add ' + food.name + ' to cart'"
+      (click)="onAdd()">
+      <i class="pi" [ngClass]="added ? 'pi-check' : 'pi-plus'" aria-hidden="true"></i>
+    </button>
+  </div>
+
+</article>

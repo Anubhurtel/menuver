@@ -1,0 +1,435 @@
+:host {
+  --brand: #F97316;
+  --brand-soft: #FFF1E8;
+  --ink: #292522;
+  --muted: #82776e;
+  --line: #f1e9e2;
+  --header-h: 76px;
+  --bottom-h: 64px;
+
+  --topbar-h: 40px;
+
+  // The host adds no box of its own: the top bar and the header become
+  // direct children of the page. The top bar scrolls away normally and
+  // only .site-header is sticky.
+  display: contents;
+}
+
+a, button { -webkit-tap-highlight-color: transparent; }
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+/* =====================================
+   OFFLINE (PrimeNG p-message)
+===================================== */
+
+.offline-wrap {
+  background: #fff;
+
+  ::ng-deep .p-message {
+    margin: 0;
+    border-radius: 0;
+    width: 100%;
+  }
+}
+
+/* =====================================
+   TOP INFO BAR (desktop only)
+===================================== */
+
+.top-bar {
+  height: var(--topbar-h);
+  background: #1c1917;
+  color: #d9d2cb;
+  font-size: 12px;
+
+  .top-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    max-width: 1200px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .top-contact,
+  .top-right {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .top-contact {
+    a, span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #d9d2cb;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    a:hover { color: #fff; }
+    i { color: var(--brand); font-size: 12px; }
+  }
+
+  .top-right { gap: 16px; }
+
+  .status-tag { margin-left: 0; }
+
+  .top-social {
+    display: flex;
+    gap: 8px;
+
+    a {
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .1);
+      color: #fff;
+      font-size: 12px;
+      text-decoration: none;
+      transition: background .2s ease, transform .2s ease;
+
+      &:hover { background: var(--brand); transform: translateY(-2px); }
+    }
+  }
+}
+
+/* =====================================
+   HEADER (DESKTOP)
+===================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  padding-top: env(safe-area-inset-top);          // PWA standalone / notch
+  background: rgba(255, 255, 255, .86);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--line);
+  transition: box-shadow .3s ease;
+
+  &.is-scrolled { box-shadow: 0 6px 24px rgba(41, 37, 34, .08); }
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 1200px;
+  height: var(--header-h);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* BRAND */
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 9px;
+  text-decoration: none;
+
+  img { display: block; width: 38px; height: 38px; object-fit: contain; }
+
+  .logo-text {
+    font-family: var(--font-heading);
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .dot { color: var(--brand); }
+}
+
+/* OPEN / CLOSED TAG (PrimeNG p-tag classes) */
+
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 6px;
+  margin-left: 6px;
+  padding: .3rem .7rem;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+
+  // small status dot (pulses while open)
+  &::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #fff;
+  }
+
+  &.is-open::before { animation: pulse 1.8s ease-in-out infinite; }
+
+  // the header copy is for tablet/mobile only (desktop shows it in the top bar)
+  &.in-header { display: none; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: .35; }
+}
+
+/* DESKTOP NAV (PrimeNG Menubar, restyled to the brand) */
+
+.desktop-nav {
+  margin-left: auto;
+
+  ::ng-deep {
+    .p-menubar {
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+
+    .p-menubar .p-menubar-root-list { gap: 0; }
+
+    .p-menubar .p-menuitem-link {
+      position: relative;
+      padding: 10px 0;
+      margin: 0 15px;                 // 30px gap between links
+      border-radius: 0;
+      background: transparent !important;
+
+      // animated underline
+      &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 2px;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--brand);
+        transform: scaleX(0);
+        transition: transform .25s ease;
+      }
+
+      .p-menuitem-text {
+        color: #635b54;
+        font-size: 13px;
+        font-weight: 600;
+        transition: color .2s ease;
+      }
+
+      &:hover,
+      &.p-menuitem-link-active {
+        background: transparent !important;
+
+        .p-menuitem-text { color: var(--brand); }
+        &::after { transform: scaleX(1); }
+      }
+
+      // remove PrimeNG theme's blue focus box (shown after a mouse click)
+      &:focus,
+      &:active { box-shadow: none !important; outline: none; }
+
+      // visible brand-colored ring for keyboard users only
+      &:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 6px; }
+    }
+
+    .p-menubar .p-menuitem.p-focus > .p-menuitem-content,
+    .p-menubar .p-menuitem.p-focus > .p-menuitem-link {
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+  }
+}
+
+/* CART BUTTON */
+
+.header-cart {
+  position: relative;
+  overflow: visible;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 18px;
+  text-decoration: none;
+  transition: background .2s ease, transform .2s ease;
+
+  &:hover { background: #FFE5D5; transform: translateY(-2px); }
+  &:active { transform: scale(.94); }
+  &.bump { animation: bump .45s ease; }
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+
+  ::ng-deep .p-badge {
+    background: var(--ink);
+    color: #fff;
+    box-shadow: 0 0 0 2px #fff;
+  }
+}
+
+@keyframes bump {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.18) rotate(-6deg); }
+  70%  { transform: scale(.96) rotate(3deg); }
+  100% { transform: scale(1); }
+}
+
+/* bottom nav hidden on desktop */
+.bottom-nav { display: none; }
+
+/* =====================================
+   TABLET + MOBILE  (Menubar collapses at 960px in PrimeNG,
+   so the bottom tab bar takes over navigation from here)
+===================================== */
+
+@media (max-width: 960px) {
+  .top-bar { display: none; }
+  .desktop-nav { display: none; }
+  .status-tag.in-header { display: inline-flex; }
+
+  .header-inner { padding: 0 18px; }
+  .status-tag { margin-left: auto; }
+
+  .bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 110;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    height: calc(var(--bottom-h) + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);   // iPhone home indicator
+    background: rgba(255, 255, 255, .92);
+    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    backdrop-filter: saturate(180%) blur(16px);
+    border-top: 1px solid var(--line);
+
+    a {
+      position: relative;
+      overflow: hidden;             // contains pRipple
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: #9b9088;
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color .2s ease;
+
+      i { font-size: 20px; transition: transform .2s ease; }
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        width: 28px;
+        height: 3px;
+        border-radius: 0 0 4px 4px;
+        background: var(--brand);
+        transform: scaleX(0);
+        transition: transform .25s ease;
+      }
+
+      &.active { color: var(--brand); }
+      &.active::before { transform: scaleX(1); }
+      &.active i { transform: translateY(-1px) scale(1.08); }
+    }
+
+    .icon-wrap { position: relative; display: grid; overflow: visible; }
+
+    .tab-badge {
+      position: absolute;
+      top: -8px;
+      right: -14px;
+
+      ::ng-deep .p-badge {
+        background: var(--brand);
+        color: #fff;
+        box-shadow: 0 0 0 2px #fff;
+      }
+    }
+  }
+}
+
+/* =====================================
+   MOBILE HEADER (always pinned)
+===================================== */
+
+@media (max-width: 640px) {
+  :host { --header-h: 62px; }
+
+  .site-header {
+    background: linear-gradient(135deg, #FB8A3C 0%, var(--brand) 60%, #EA580C 100%);
+    border-bottom: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+
+    &.is-scrolled { box-shadow: 0 4px 18px rgba(234, 88, 12, .28); }
+  }
+
+  .header-inner { padding: 0 14px; gap: 10px; }
+
+  .logo {
+    gap: 8px;
+    img { width: 34px; height: 34px; }
+    .logo-text { color: #fff; font-size: 21px; }
+    .dot { color: #FFE2CE; }
+  }
+
+  .status-tag { box-shadow: 0 0 0 2px rgba(255, 255, 255, .85); }
+
+  .header-cart {
+    width: 42px;
+    height: 42px;
+    background: rgba(255, 255, 255, .18);
+    color: #fff;
+
+    &:hover { background: rgba(255, 255, 255, .26); transform: none; }
+  }
+
+  .cart-count ::ng-deep .p-badge {
+    background: #fff;
+    color: var(--brand);
+    box-shadow: 0 0 0 2px var(--brand);
+  }
+}
+
+@media (max-width: 360px) {
+  .logo .logo-text { font-size: 19px; }
+  .status-tag::before { display: none; }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

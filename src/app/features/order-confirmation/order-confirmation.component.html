@@ -1,0 +1,10 @@
+<main class="page-shell" *ngIf="order as order; else missing">
+  <section class="confirmation-card">
+    <div class="success-icon"><i class="pi pi-check"></i></div><span class="eyebrow">ORDER RECEIVED</span><h1>Thank you, {{order.customer.fullName.split(' ')[0]}}!</h1><p class="lead">Your order has been placed successfully.</p>
+    <div class="order-number"><small>YOUR ORDER NUMBER</small><strong>{{order.id}}</strong><button type="button" (click)="copyOrder(order.id)" title="Copy order number"><i class="pi pi-copy"></i></button></div>
+    <div class="confirmation-info"><div><i class="pi pi-{{order.fulfillmentType==='delivery'?'truck':'shop'}}"></i><span><strong>{{order.fulfillmentType==='delivery'?'Delivery':'Pickup'}}</strong><small>{{order.fulfillmentType==='delivery'?order.customer.address:'Collect your order from the restaurant.'}}</small></span></div><div><i class="pi pi-clock"></i><span><strong>Estimated preparation</strong><small>About 25–40 minutes (demo estimate)</small></span></div></div>
+    <div class="receipt"><h3>Order summary</h3><div *ngFor="let item of order.items"><span>{{item.quantity}} × {{item.food.name}}</span><strong>Rs. {{item.quantity*item.food.price}}</strong></div><hr><div><span>Subtotal</span><strong>Rs. {{order.subtotal}}</strong></div><div><span>Delivery</span><strong>{{order.deliveryFee?'Rs. '+order.deliveryFee:'Free'}}</strong></div><div><span>Tax</span><strong>Rs. {{order.tax}}</strong></div><div class="receipt-total"><span>Total paid at handoff</span><strong>Rs. {{order.total}}</strong></div></div>
+    <a routerLink="/" class="home-button">Back to home <i class="pi pi-arrow-right"></i></a><small class="demo-note">This is a demonstration order stored in this browser only.</small>
+  </section>
+</main>
+<ng-template #missing><main class="page-shell missing"><h2>We couldn't find that order.</h2><a routerLink="/menu">Return to menu</a></main></ng-template>
